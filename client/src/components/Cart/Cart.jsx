@@ -1,5 +1,6 @@
 import CartItem from "./CartItem";
 import "./Cart.css";
+import { Link } from "react-router-dom";
 
 function Cart({ items, total, onUpdateQuantity, onRemove, onClear, onClose }) {
   return (
@@ -46,7 +47,14 @@ function Cart({ items, total, onUpdateQuantity, onRemove, onClear, onClose }) {
                 <button className="checkout-button" disabled>
                   Proceed to Checkout
                   <span className="checkout-note">
-                    (Available in Activity 10)
+                    <Link
+                      to="/checkout"
+                      className="checkout-link"
+                      onClick={onClose}
+                    >
+                      Proceed to Checkout
+                    </Link>
+
                   </span>
                 </button>
               </div>
