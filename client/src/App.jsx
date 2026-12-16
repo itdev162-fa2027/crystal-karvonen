@@ -1,11 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ProductList from "./components/ProductList";
 import ProductDetail from "./components/ProductDetail";
 import CartButton from "./components/Cart/CartButton";
 import Cart from "./components/Cart/Cart";
 import Checkout from "./components/Checkout/Checkout";
 import OrderSuccess from "./components/Checkout/OrderSuccess";
+import CheckoutCancelled from "./components/Checkout/CheckoutCancelled";
 
 import "./App.css";
 
@@ -39,16 +40,14 @@ function App() {
       );
 
       if (existingItem) {
-        // Update quantity of existing item
         return prevItems.map((item) =>
           item.product.id === product.id
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
-      } else {
-        // Add new item
-        return [...prevItems, { product, quantity }];
       }
+
+      return [...prevItems, { product, quantity }];
     });
   };
 
@@ -61,7 +60,7 @@ function App() {
 
   // Update quantity of item in cart
   const updateQuantity = (productId, newQuantity) => {
-    if (newQuantity < 1) return; // Don't allow quantity less than 1
+    if (newQuantity < 1) return;
 
     setCartItems((prevItems) =>
       prevItems.map((item) =>
@@ -72,10 +71,11 @@ function App() {
     );
   };
 
-  // Clear entire cart
-  const clearCart = () => {
+  // Clear entire cart. useCallback keeps the same function between renders,
+  // so OrderSuccess can list it as an effect dependency
+  const clearCart = useCallback(() => {
     setCartItems([]);
-  };
+  }, []);
 
   // Calculate cart total (handles sale prices)
   const getCartTotal = () => {
@@ -116,28 +116,19 @@ function App() {
               path="/products/:id"
               element={<ProductDetail addToCart={addToCart} />}
             />
-          </Routes>
-        </main>
-
-        <Routes>
-            <Route path="/" element={<ProductList />} />
-            <Route
-              path="/products/:id"
-              element={<ProductDetail addToCart={addToCart} />}
-            />
             <Route
               path="/checkout"
               element={
-                <Checkout
-                  cartItems={cartItems}
-                  cartTotal={getCartTotal()}
-                  clearCart={clearCart}
-                />
+                <Checkout cartItems={cartItems} cartTotal={getCartTotal()} />
               }
             />
-            <Route path="/order/success" element={<OrderSuccess />} />
+            <Route
+              path="/order/success"
+              element={<OrderSuccess clearCart={clearCart} />}
+            />
+            <Route path="/checkout/cancelled" element={<CheckoutCancelled />} />
           </Routes>
-
+        </main>
 
         <footer className="app-footer">
           <p>&copy; Blogbox Store. Built with React & ASP.NET Core</p>

@@ -1,0 +1,50 @@
+.cancelled-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.cancelled-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  text-align: center;
+}
+
+.cancelled-content h1 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+}
+
+.cancelled-content p {
+  margin: 0 0 30px 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.cancelled-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.retry-link,
+.shopping-link {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.retry-link {
+  background: #667eea;
+  color: white;
+}
+
+.shopping-link {
+  background: #e0e0e0;
+  color: #333;
+}
